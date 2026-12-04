@@ -1,0 +1,457 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+
+  --color-navy-950: #040A14;
+  --color-navy-900: #0A192F;
+  --color-navy-800: #112240;
+  --color-navy-700: #1E3A8A;
+  --color-navy-600: #1D4ED8;
+
+  --color-skybrand-500: #0284C7;
+  --color-skybrand-400: #38BDF8;
+  --color-skybrand-50: #F0F9FF;
+
+  --color-gold-300: #F9E5A2;
+  --color-gold-400: #F3D06B;
+  --color-gold-500: #D4AF37;
+  --color-gold-600: #B59226;
+
+  --animate-float: floatSlow 6s ease-in-out infinite;
+  --animate-pulse-slow: pulseSlow 4.5s ease-in-out infinite;
+  --animate-spin-slow: spinOrbit 28s linear infinite;
+  --animate-spin-reverse-slow: spinOrbitReverse 36s linear infinite;
+  --animate-fade-in-up: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes spinOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinOrbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wordSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes charSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.8%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1.5%, 0.8%, 0);
+  }
+}
+
+@keyframes kenBurnsAlt {
+  0% {
+    transform: scale(1.04) translate3d(1.5%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, 1.2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flightDash {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes planeGlide {
+  0% {
+    transform: translate3d(-24px, 12px, 0) rotate(-6deg) scale(0.92);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(26px, -14px, 0) rotate(-14deg) scale(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translate3d(-8px, 0, 0);
+  }
+  50% {
+    transform: translate3d(10px, -4px, 0);
+  }
+}
+
+@keyframes listItemIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-ken-burns-alt {
+  animation: kenBurnsAlt 13s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-flight-dash {
+  animation: flightDash 2.6s linear infinite;
+}
+
+.animate-plane-glide {
+  animation: planeGlide 5.5s ease-in-out infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 8s ease-in-out infinite;
+}
+
+.animate-list-in {
+  opacity: 0;
+  animation: listItemIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Destello diagonal sutil al pasar el cursor por tarjetas con imagen */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.group:hover .card-sheen::after {
+  transform: translateX(120%);
+}
+
+/* Transición suave de tema sin interferir con transformaciones o animaciones */
+html,
+body,
+header,
+section,
+footer,
+article,
+a,
+button,
+input {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Scrollbar general refinada */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #0A192F;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E3A8A;
+  border-radius: 999px;
+  border: 2px solid #0A192F;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0284C7;
+}
+
+/* Accesibilidad: foco visible claro sin afectar el diseño */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+/* Navbar translúcida con estado elevado al hacer scroll */
+.glass-nav {
+  background: rgba(10, 25, 47, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+.glass-nav.scrolled {
+  background: rgba(5, 13, 26, 0.96);
+  box-shadow: 0 12px 32px -12px rgba(4, 10, 20, 0.55);
+  border-bottom-color: rgba(243, 208, 107, 0.35);
+}
+.dark .glass-nav {
+  background: rgba(4, 10, 20, 0.94);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+.dark .glass-nav.scrolled {
+  background: rgba(2, 6, 13, 0.98);
+  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.75);
+  border-bottom-color: rgba(56, 189, 248, 0.32);
+}
+
+/* Fondo Hero con profundidad atmosférica */
+.hero-gradient {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(2, 132, 199, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 14% 82%, rgba(212, 175, 55, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.10) 0%, transparent 60%),
+    linear-gradient(135deg, #050D1A 0%, #0A192F 55%, #1E3A8A 100%);
+}
+.dark .hero-gradient {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(212, 175, 55, 0.20) 0%, transparent 45%),
+    radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.10) 0%, transparent 60%),
+    linear-gradient(135deg, #02060D 0%, #050D1A 55%, #0A192F 100%);
+}
+
+/* Animación de entrada por palabras/letras */
+.word-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: wordSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.char-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: charSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subrayado animado y estado activo en enlaces del menú */
+.nav-link-animated {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-link-animated::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #F3D06B;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 999px;
+}
+.nav-link-animated:hover::after,
+.nav-link-animated.active::after {
+  width: 100%;
+  left: 0;
+}
+.nav-link-animated.active {
+  color: #F3D06B;
+}
+
+/* Elevación suave y refinada para tarjetas */
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: transform;
+}
+.card-hover:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 40px -14px rgba(10, 25, 47, 0.22);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 22px 42px -14px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.14);
+}
+
+/* Animación de entrada al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Estrellas animadas en el fondo del Hero */
+.star-twinkle {
+  animation: twinkleStar 3.4s infinite ease-in-out;
+}
+
+/* Garantizar visibilidad correcta en contenedores con hidden + flex */
+#detail-modal.hidden,
+#ai-chat-window.hidden,
+#mobile-menu.hidden,
+#airlines-empty.hidden,
+.airline-card.hidden,
+.tab-content.hidden,
+.faq-panel.hidden {
+  display: none !important;
+}
+
+/* Indicador de escritura del chat */
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #0284C7;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.dark .typing-dot {
+  background-color: #F3D06B;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Scrollbar personalizada para el chat */
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 10px;
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-float,
+  .animate-pulse-slow,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-fade-in-up,
+  .animate-ken-burns,
+  .animate-ken-burns-alt,
+  .animate-flight-dash,
+  .animate-plane-glide,
+  .animate-cloud-drift,
+  .animate-list-in,
+  .word-reveal,
+  .char-reveal,
+  .star-twinkle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

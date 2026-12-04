@@ -1,0 +1,6 @@
+{
+  "name": "M&V Travel Agency",
+  "description": "M&V Travel Agency - Asesoría integral en vuelos nacionales e internacionales, planes turísticos, seguros de viaje y acompañamiento personalizado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
